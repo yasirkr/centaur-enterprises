@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Centaur Enterprises | Engineered Software &amp; Integrated Security Hardware</title>
-  <meta name="description" content="Centaur Enterprises designs, supplies, integrates, and delivers custom enterprise software, Centaur VMS, IP surveillance, and access control hardware under one accountable partner.">
+  <title>Centaur Enterprises | Custom Software, Centaur VMS, CCTV &amp; Access Control</title>
+  <meta name="description" content="Centaur Enterprises is a technology startup delivering custom software, Centaur VMS, and CCTV &amp; access control supply, installation, and AMC.">
   
   <!-- Google Fonts: Manrope & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: '#07090E',
-            slateCard: '#0E121B',
-            slateElevated: '#131824',
+            obsidian: '#050506',
+            slateCard: '#0A0A0C',
+            slateElevated: '#121216',
           }
         }
       }
@@ -32,43 +32,122 @@
   </script>
 
   <style>
-    /* Custom subtle enterprise styling & scroll reveals */
+    /* Double-color enterprise theme inspired by index-v5 */
+    :root {
+      --dual-grad: linear-gradient(90deg, #b4441a, #5a3f78 55%, #1d3fa3);
+      --dual-btn: linear-gradient(90deg, #b4441a, #1d3fa3);
+      --accent-orange: #ef5b2a;
+      --accent-blue: #2f6bf2;
+      --accent-red: #d03a2c;
+    }
+
     body {
-      background-color: #07090E;
+      background-color: #050506;
       color: #F8FAFC;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
+    ::selection {
+      background: rgba(180, 68, 26, 0.4);
+      color: #ffffff;
+    }
+
     .metallic-text {
-      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 100%);
+      background: linear-gradient(90deg, #ef5b2a 0%, #8a56ac 52%, #2f6bf2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .subtle-grid {
-      background-image: 
+    .dual-btn {
+      background: var(--dual-btn);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dual-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+      box-shadow: 0 10px 28px -8px rgba(180, 68, 26, 0.45);
+    }
+
+    .dual-btn-outline {
+      background: rgba(10, 10, 12, 0.7);
+      color: #f1f5f9;
+      border: 1.5px solid #8c3b1f;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dual-btn-outline:hover {
+      transform: translateY(-1px);
+      background: rgba(180, 68, 26, 0.14);
+      border-color: #ef5b2a;
+    }
+
+    .dual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: #121214;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b9bdd3;
+    }
+
+    .dual-pill::before,
+    .dual-pill::after {
+      content: "✦";
+      color: var(--accent-red);
+      font-size: 0.85rem;
+      letter-spacing: 0;
+    }
+
+    .dual-tab-active {
+      background: var(--dual-btn);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .dual-icon-box {
+      background: linear-gradient(135deg, rgba(180, 68, 26, 0.22), rgba(29, 63, 163, 0.25));
+      border: 1px solid rgba(239, 91, 42, 0.28);
+      color: #f38054;
+    }
+
+    .hero-dual-bg {
+      background-image:
+        radial-gradient(60% 42% at 10% 8%, rgba(180, 68, 26, 0.22), transparent 70%),
+        radial-gradient(58% 45% at 92% 30%, rgba(29, 63, 163, 0.28), transparent 70%),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
+      background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
     }
 
     .glass-header {
-      background: rgba(7, 9, 14, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 5, 6, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .enterprise-card {
-      background: #0E121B;
+      background:
+        radial-gradient(circle at 0 0, rgba(25, 55, 130, 0.32), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(130, 55, 20, 0.26), transparent 50%),
+        #0A0A0C;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
     .enterprise-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(239, 91, 42, 0.35);
     }
 
     /* Scroll reveal animations */
@@ -109,7 +188,7 @@
     }
   </style>
 </head>
-<body class="overflow-x-hidden selection:bg-indigo-500/30 selection:text-white">
+<body class="overflow-x-hidden">
 
   <!-- Reusable SVG Definitions: Centaur Emblem -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
@@ -151,7 +230,7 @@
         
         <!-- Brand Logo -->
         <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-slateCard border border-white/10 flex items-center justify-center shadow-lg group-hover:border-white/25 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-slateCard border border-white/10 flex items-center justify-center shadow-lg group-hover:border-[#ef5b2a]/40 transition-colors">
             <svg class="w-7 h-7" aria-hidden="true"><use href="#centaur-emblem"/></svg>
           </div>
           <div class="flex flex-col">
@@ -162,22 +241,22 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-8">
-          <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Capabilities</a>
-          <a href="#integration" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Integration</a>
           <a href="#vms" class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
             Centaur VMS
-            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">v2.4</span>
+            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#b4441a]/20 text-[#f38054] border border-[#b4441a]/40">Ready</span>
           </a>
-          <a href="#industries" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Industries</a>
+          <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Services</a>
+          <a href="#industries" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Products</a>
+          <a href="#integration" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Integration</a>
           <a href="#process" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Process</a>
         </nav>
 
         <!-- Right CTA & Mobile Menu Button -->
         <div class="flex items-center gap-3">
-          <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl border border-indigo-400/20 shadow-lg shadow-indigo-950/40 transition-all">
+          <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full dual-btn">
             Contact Us
           </a>
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slateCard border border-white/10 text-slate-300 hover:text-white focus:outline-none">
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl dual-btn text-white focus:outline-none">
             <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
@@ -188,54 +267,50 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-1">
-      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Capabilities</a>
-      <a href="#integration" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Integration</a>
       <a href="#vms" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Centaur VMS</a>
-      <a href="#industries" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Industries</a>
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Services</a>
+      <a href="#industries" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Products</a>
+      <a href="#integration" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Integration</a>
       <a href="#process" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5">Process</a>
       <div class="pt-3 px-2">
-        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl">Contact Us</a>
+        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-sm font-semibold rounded-full dual-btn">Contact Us</a>
       </div>
     </div>
   </header>
 
   <!-- ==================== 2. HERO SECTION ==================== -->
-  <section id="top" class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden subtle-grid">
-    <!-- Subtle Ambient Radial Glow -->
-    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[820px] h-[480px] bg-indigo-600/10 blur-[130px] rounded-full"></div>
-    
+  <section id="top" class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden hero-dual-bg">
     <!-- Large Faint Architectural Centaur Emblem in Background -->
-    <div class="pointer-events-none absolute -right-24 top-16 lg:right-8 lg:top-20 opacity-[0.035] select-none">
+    <div class="pointer-events-none absolute -right-24 top-16 lg:right-8 lg:top-20 opacity-[0.04] select-none">
       <svg class="w-[460px] h-[460px] lg:w-[600px] lg:h-[600px]" aria-hidden="true"><use href="#centaur-emblem"/></svg>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <!-- Subtle Eyebrow Pill -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slateCard border border-white/10 mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-          <span class="font-mono text-[11px] font-medium tracking-[0.18em] text-slate-300 uppercase">End-to-End Software &amp; Hardware Integration</span>
+        <!-- Double-Color Eyebrow Pill -->
+        <div class="dual-pill mb-8">
+          Software Development • CCTV • Access Control
         </div>
 
         <!-- Headline -->
         <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-slate-50 leading-[1.08] mb-6">
-          Engineered Software.<br>
-          <span class="metallic-text">Integrated Hardware.</span>
+          Smart Software.<br>
+          <span class="metallic-text">Secure Spaces.</span>
         </h1>
 
         <!-- Subheadline -->
         <p class="text-base sm:text-lg text-slate-400 font-normal leading-relaxed max-w-2xl mb-10">
-          Centaur Enterprises designs, supplies, integrates, and delivers complete software platforms and physical security hardware—unifying custom applications, IP surveillance, and access control under one accountable partner.
+          Centaur Enterprises is an agile technology startup building custom business software alongside reliable CCTV and access control supply, installation, and AMC—starting with our deployment-ready flagship product, <span class="text-slate-200 font-semibold">Centaur VMS</span>.
         </p>
 
         <!-- Dual CTAs -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-16">
-          <a href="#vms" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl border border-indigo-400/20 shadow-lg shadow-indigo-950/50 transition-all">
+          <a href="#vms" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold rounded-full dual-btn">
             Explore Centaur VMS
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
-          <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-slate-200 bg-slateCard hover:bg-slateElevated rounded-xl border border-white/10 hover:border-white/20 transition-all">
-            Book a Consultation
+          <a href="#contact" class="inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold rounded-full dual-btn-outline">
+            Book a Free Consultation
           </a>
         </div>
       </div>
@@ -243,143 +318,143 @@
       <!-- Subtle Trust Strip / 4 Capability Highlights -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 border-t border-white/10">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slateCard border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
+          <div class="w-9 h-9 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
           </div>
-          <span class="text-sm font-medium text-slate-300">Custom Software &amp; Apps</span>
+          <span class="text-sm font-medium text-slate-300">Custom Software Development</span>
         </div>
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slateCard border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-          </div>
-          <span class="text-sm font-medium text-slate-300">Physical Hardware Supply</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slateCard border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
-          </div>
-          <span class="text-sm font-medium text-slate-300">On-Premise &amp; Cloud Deployment</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slateCard border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
+          <div class="w-9 h-9 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
           </div>
-          <span class="text-sm font-medium text-slate-300">End-to-End Integration &amp; AMC</span>
+          <span class="text-sm font-medium text-slate-300">Centaur VMS — Ready to Deploy</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="text-sm font-medium text-slate-300">CCTV Supply, Install &amp; AMC</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <span class="text-sm font-medium text-slate-300">Access Control &amp; Planned Sync</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. UNIFIED HARDWARE + SOFTWARE INTEGRATION ==================== -->
+  <!-- ==================== 3. UNIFIED HARDWARE + SOFTWARE VISION ==================== -->
   <section id="integration" class="py-24 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-14 reveal">
-        <p class="font-mono text-xs font-semibold tracking-[0.2em] text-indigo-400 uppercase mb-3">Unified Delivery</p>
+        <div class="dual-pill mb-5">Connected Vision</div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-4">
-          One partner from field hardware to <span class="metallic-text">executive dashboards</span>
+          Bridging security hardware with <span class="metallic-text">business software</span>
         </h2>
         <p class="text-slate-400 text-base leading-relaxed">
-          Instead of coordinating disconnected software agencies and hardware contractors, Centaur Enterprises handles system architecture, hardware procurement, on-site installation, custom software development, and deep integration as a single unified platform.
+          Most vendors handle either software or security hardware. As a focused startup, we deliver both—supplying and installing CCTV and access control systems today while actively building software-hardware integrations, such as connecting access control devices directly to <span class="text-slate-200 font-semibold">Centaur Payroll</span>.
         </p>
       </div>
 
       <!-- 3-Tier Architecture Diagram Card -->
-      <div class="enterprise-card rounded-2xl p-6 sm:p-10 reveal">
+      <div class="enterprise-card rounded-3xl p-6 sm:p-10 reveal">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-4 items-stretch relative">
           
           <!-- Tier 1: Hardware Layer -->
-          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-6 flex flex-col justify-between">
+          <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Tier 01</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Field Hardware</span>
+                <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Layer 01</span>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Active Service</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-4">Hardware Layer</h3>
+              <h3 class="text-lg font-bold text-white mb-4">CCTV &amp; Access Control</h3>
               <ul class="space-y-3 text-sm text-slate-300">
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                  IP &amp; ANPR Cameras
+                  <svg class="w-4 h-4 text-[#ef5b2a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  IP &amp; PTZ CCTV Cameras
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
-                  RFID &amp; Biometric Readers
+                  <svg class="w-4 h-4 text-[#ef5b2a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+                  NVR Recording &amp; Remote View
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                  Boom Barriers &amp; Turnstiles
+                  <svg class="w-4 h-4 text-[#ef5b2a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+                  RFID, Biometric &amp; PIN Readers
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-                  Gate Kiosks &amp; QR Scanners
+                  <svg class="w-4 h-4 text-[#ef5b2a] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  Door Controllers &amp; AMC Support
                 </li>
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-white/5 font-mono text-[11px] text-slate-500">
-              Procured, wired &amp; commissioned on-site
+              Supplied, installed &amp; maintained on-site
             </div>
           </div>
 
-          <!-- Tier 2: Integration & Local Server -->
-          <div class="bg-indigo-950/20 border border-indigo-500/30 rounded-xl p-6 flex flex-col justify-between relative">
+          <!-- Tier 2: Planned Integration Bridge -->
+          <div class="bg-gradient-to-br from-[#b4441a]/15 via-[#5a3f78]/15 to-[#1d3fa3]/20 border border-[#b4441a]/35 rounded-2xl p-6 flex flex-col justify-between relative">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-[11px] font-semibold tracking-wider text-indigo-300 uppercase">Tier 02</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Core Bridge</span>
+                <span class="font-mono text-[11px] font-semibold tracking-wider text-[#f38054] uppercase">Layer 02</span>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#b4441a]/20 text-[#f38054] border border-[#b4441a]/40">Planned Sync</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-4">Integration &amp; Local Server</h3>
+              <h3 class="text-lg font-bold text-white mb-4">Hardware-Software Integration</h3>
               <ul class="space-y-3 text-sm text-slate-200">
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
-                  On-Premise Standalone Servers
+                  <svg class="w-4 h-4 text-[#f38054] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                  Access Control → Centaur Payroll
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                  Secure LAN Sync &amp; REST APIs
+                  <svg class="w-4 h-4 text-[#f38054] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  Local LAN &amp; REST API Connectors
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                  Automated Triggers &amp; Overstay Alerts
+                  <svg class="w-4 h-4 text-[#f38054] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                  Automated Logs &amp; Shift Data Flow
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
-                  Offline-First Local Database
+                  <svg class="w-4 h-4 text-[#f38054] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                  On-Premise &amp; Cloud Sync Options
                 </li>
               </ul>
             </div>
-            <div class="mt-6 pt-4 border-t border-indigo-500/20 font-mono text-[11px] text-indigo-300/80">
-              Zero internet dependency for gate ops
+            <div class="mt-6 pt-4 border-t border-white/10 font-mono text-[11px] text-slate-300">
+              Eliminating manual re-entry across tools
             </div>
           </div>
 
           <!-- Tier 3: Software Layer -->
-          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-6 flex flex-col justify-between">
+          <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Tier 03</span>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Control Plane</span>
+                <span class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Layer 03</span>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#1d3fa3]/25 text-blue-300 border border-[#2f6bf2]/35">Software Suite</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-4">Software Layer</h3>
+              <h3 class="text-lg font-bold text-white mb-4">Centaur Applications</h3>
               <ul class="space-y-3 text-sm text-slate-300">
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                  Centaur VMS Portal &amp; Terminal
+                  <svg class="w-4 h-4 text-[#2f6bf2] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  Centaur VMS (Ready to Deploy)
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <svg class="w-4 h-4 text-[#2f6bf2] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                   Custom Web &amp; Mobile Apps
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                  Live Operations Dashboards
+                  <svg class="w-4 h-4 text-[#2f6bf2] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  Planned: POS, ERP, Bills &amp; Payroll
                 </li>
                 <li class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  Audit Logs &amp; CSV Exports
+                  <svg class="w-4 h-4 text-[#2f6bf2] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                  Planned: Centaur OPD &amp; School
                 </li>
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-white/5 font-mono text-[11px] text-slate-500">
-              Role-based visibility for management
+              Built in-house for growing businesses
             </div>
           </div>
 
@@ -395,17 +470,15 @@
       <!-- Section Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 mb-4">
-            <span class="font-mono text-[11px] font-semibold tracking-widest text-indigo-300 uppercase">Flagship Product • v2.4</span>
-          </div>
+          <div class="dual-pill mb-5">First Product • Ready for Deployment</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-4">
-            Centaur VMS — <span class="metallic-text">Enterprise Visitor &amp; Gate Pass Management</span>
+            Centaur VMS — <span class="metallic-text">Visitor &amp; Gate Pass Management</span>
           </h2>
           <p class="text-slate-400 text-base leading-relaxed">
-            Purpose-built for logistics yards, industrial plants, warehouses, and corporate facilities. Complete gate control from instant photo pass issuance to mobile QR check-out and automated overstay sirens.
+            Our first completed product—developed, tested, and ready for immediate on-premise deployment at warehouses, logistics yards, factories, and corporate offices. Explore the live interface screens below.
           </p>
         </div>
-        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-slateCard hover:bg-slateElevated border border-white/15 rounded-xl transition-all shrink-0">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-full dual-btn shrink-0">
           Request Live Demo
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
@@ -413,20 +486,20 @@
 
       <!-- Interactive Tab Selector Bar -->
       <div class="flex flex-wrap gap-2 mb-6 reveal" role="tablist" aria-label="Centaur VMS Screen Previews">
-        <button type="button" data-tab="roster" class="vms-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white border border-indigo-400/30 shadow-md">
+        <button type="button" data-tab="roster" class="vms-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all dual-tab-active text-white border shadow-md">
           1. Live Roster
         </button>
-        <button type="button" data-tab="issue" class="vms-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
+        <button type="button" data-tab="issue" class="vms-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
           2. Issue Pass &amp; QR Badge
         </button>
-        <button type="button" data-tab="alerts" class="vms-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10 flex items-center gap-2">
+        <button type="button" data-tab="alerts" class="vms-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10 flex items-center gap-2">
           3. Overstay Alerts
           <span id="tab-alert-badge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">2</span>
         </button>
-        <button type="button" data-tab="scanner" class="vms-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
+        <button type="button" data-tab="scanner" class="vms-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
           4. Handheld Mobile Scanner
         </button>
-        <button type="button" data-tab="analytics" class="vms-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
+        <button type="button" data-tab="analytics" class="vms-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slateCard text-slate-400 hover:text-white border border-white/10">
           5. Analytics &amp; Reports
         </button>
       </div>
@@ -435,7 +508,7 @@
       <div class="enterprise-card rounded-2xl overflow-hidden shadow-2xl shadow-black/60 mb-14 reveal relative">
         
         <!-- Inline Toast Notification for Product Preview Actions -->
-        <div id="vms-toast" class="hidden absolute bottom-4 right-4 z-30 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl border border-indigo-500/40 shadow-xl flex items-center gap-2.5">
+        <div id="vms-toast" class="hidden absolute bottom-4 right-4 z-30 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl border border-[#ef5b2a]/40 shadow-xl flex items-center gap-2.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="vms-toast-text">Action completed.</span>
         </div>
@@ -699,7 +772,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px_1fr] gap-8 items-center">
             <!-- Left: Scenario Controls -->
             <div class="space-y-3">
-              <p class="font-mono text-[11px] uppercase tracking-widest text-indigo-400 font-semibold">Interactive Simulation</p>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-[#f38054] font-semibold">Interactive Simulation</p>
               <h4 class="text-lg font-bold text-white">Test Handheld Gate Verification</h4>
               <p class="text-xs text-slate-400 leading-relaxed mb-4">
                 Security guards use standard Android/iOS devices in Handheld Security Mode to scan QR passes at exit gates with instant status alerts.
@@ -871,121 +944,148 @@
   <section id="services" class="py-24 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-14 reveal">
-        <p class="font-mono text-xs font-semibold tracking-[0.2em] text-indigo-400 uppercase mb-3">Core Capabilities</p>
+        <div class="dual-pill mb-5">Our Services</div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-4">
-          Software engineering meets <span class="metallic-text">physical infrastructure</span>
+          Four ways we help <span class="metallic-text">growing businesses</span>
         </h2>
         <p class="text-slate-400 text-base leading-relaxed">
-          We deliver standalone deployments or fully integrated turn-key ecosystems tailored to your operational workflows.
+          From custom applications built around your exact workflow to dependable CCTV and access control supply, installation, and AMC.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
         <!-- Service 1 -->
-        <div class="enterprise-card rounded-2xl p-8">
-          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 mb-6">
+        <div class="enterprise-card rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-xl dual-icon-box flex items-center justify-center mb-6">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">Custom Enterprise Software</h3>
+          <h3 class="text-xl font-bold text-white mb-3">Custom Software &amp; Industry Apps</h3>
           <p class="text-sm text-slate-400 leading-relaxed mb-5">
-            Tailored ERP modules, billing systems, visitor management platforms, internal workflow portals, and legacy API integrations engineered for reliability.
+            Practical, reliable software built for your daily operations—from our ready-to-deploy Centaur VMS to custom business tools for any sector.
           </p>
           <ul class="space-y-2 text-xs text-slate-300 font-medium">
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Role-based access control &amp; audit logs</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>On-premise or cloud-hosted architecture</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>Role-based dashboards, reports &amp; local database support</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>On-premise or cloud deployment tailored to your budget</li>
           </ul>
         </div>
 
         <!-- Service 2 -->
-        <div class="enterprise-card rounded-2xl p-8">
-          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 mb-6">
+        <div class="enterprise-card rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-xl dual-icon-box flex items-center justify-center mb-6">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           </div>
           <h3 class="text-xl font-bold text-white mb-3">Web &amp; Mobile Applications</h3>
           <p class="text-sm text-slate-400 leading-relaxed mb-5">
-            Responsive web platforms, native and cross-platform Android/iOS apps, and offline-capable operational terminals built around your exact field workflows.
+            Clean websites, internal portals, and Android/iOS apps engineered around your workflow rather than rigid generic templates.
           </p>
           <ul class="space-y-2 text-xs text-slate-300 font-medium">
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Customer portals &amp; executive dashboards</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Handheld field &amp; gatehouse terminals</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>Customer portals, staff apps &amp; billing interfaces</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>Offline-ready mobile utilities &amp; API integration</li>
           </ul>
         </div>
 
         <!-- Service 3 -->
-        <div class="enterprise-card rounded-2xl p-8">
-          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 mb-6">
+        <div class="enterprise-card rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-xl dual-icon-box flex items-center justify-center mb-6">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">CCTV &amp; Intelligent Surveillance</h3>
+          <h3 class="text-xl font-bold text-white mb-3">CCTV Supply, Installation &amp; AMC</h3>
           <p class="text-sm text-slate-400 leading-relaxed mb-5">
-            End-to-end camera systems for factories, warehouses, campuses, and corporate offices with resilient storage and remote monitoring.
+            Complete surveillance setups for offices, warehouses, shops, schools, and factories with neat cabling, recording, and ongoing maintenance.
           </p>
           <ul class="space-y-2 text-xs text-slate-300 font-medium">
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>IP, PTZ, thermal &amp; ANPR camera supply</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>NVR architecture, AI perimeter alerts &amp; AMC</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>IP &amp; PTZ camera supply, NVR setup &amp; mobile live view</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>Preventive maintenance &amp; Annual Maintenance Contracts (AMC)</li>
           </ul>
         </div>
 
         <!-- Service 4 -->
-        <div class="enterprise-card rounded-2xl p-8">
-          <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 mb-6">
+        <div class="enterprise-card rounded-3xl p-8">
+          <div class="w-11 h-11 rounded-xl dual-icon-box flex items-center justify-center mb-6">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">Access Control &amp; Gate Automation</h3>
+          <h3 class="text-xl font-bold text-white mb-3">Access Control Supply, Installation &amp; AMC</h3>
           <p class="text-sm text-slate-400 leading-relaxed mb-5">
-            Physical perimeter control hardware seamlessly integrated with your software layer to authorize every vehicle and person entering your premises.
+            Secure door and premises access hardware professionally supplied, wired, and maintained—with planned software integration on our roadmap.
           </p>
           <ul class="space-y-2 text-xs text-slate-300 font-medium">
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>RFID, biometric &amp; smart card controllers</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Boom barriers, turnstiles &amp; gate automation</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>RFID, biometric, face &amp; PIN door access controllers</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#ef5b2a]"></span>Installation, AMC support &amp; planned Centaur Payroll sync</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 6. INDUSTRIES WE SERVE ==================== -->
+  <!-- ==================== 6. CENTAUR PRODUCT ROADMAP & INDUSTRIES ==================== -->
   <section id="industries" class="py-24 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-14 reveal">
-        <p class="font-mono text-xs font-semibold tracking-[0.2em] text-indigo-400 uppercase mb-3">Industries</p>
+        <div class="dual-pill mb-5">Product Suite &amp; Roadmap</div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-4">
-          Configured for <span class="metallic-text">every operational sector</span>
+          Dedicated apps planned for <span class="metallic-text">every industry</span>
         </h2>
+        <p class="text-slate-400 text-base leading-relaxed">
+          <span class="text-slate-200 font-semibold">Centaur VMS</span> is our first product—developed and ready for deployment. Alongside custom development, we are building a focused suite of industry applications.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Logistics &amp; Warehousing</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Gate passes, vehicle logs, fleet &amp; yard control, and proof of delivery.</p>
+        <div class="enterprise-card rounded-2xl p-5 border-[#ef5b2a]/35">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur VMS</h3>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ready Now</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Visitor &amp; gate pass management with QR badges, mobile scanning, and overstay alerts.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Manufacturing &amp; Industrial</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Plant access control, contractor &amp; driver VMS, and perimeter CCTV.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur POS</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">Planned</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Fast retail counter billing, barcode support, UPI/card payments, and daily sales tracking.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Healthcare &amp; Hospitals</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Patient records, OPD/IPD billing, pharmacy, lab workflows, and facility security.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur ERP</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">Planned</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Quotations, proforma invoices, GST billing, inventory, ledgers, and vendor workflows.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Retail &amp; POS</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Barcode billing, UPI/card payments, GST invoicing, and multi-store inventory.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur Bills</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">Planned</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Lightweight, offline-capable billing and stock management for small businesses and traders.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Education Campuses</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Admissions, academic portals, exam management, fee collection, and campus CCTV.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur OPD</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">Planned</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Clinic &amp; outpatient management for appointments, patient records, prescriptions, and billing.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Corporate &amp; Commercial Parks</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Visitor lobbies, turnstile integration, role-based portals, and IP surveillance.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur School</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-400 border border-white/10">Planned</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">School management software for admissions, fees, timetables, exams, and parent alerts.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Hospitality</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Bookings, guest portals, restaurant POS, and property-wide surveillance.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Centaur Payroll</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#b4441a]/20 text-[#f38054] border border-[#b4441a]/35">Hardware Sync</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Planned payroll software designed to sync directly with biometric &amp; RFID access control devices.</p>
         </div>
-        <div class="enterprise-card rounded-xl p-5">
-          <h3 class="text-sm font-bold text-white mb-1.5">Accounting &amp; Custom ERP</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Ledgers, receivables/payables, GST filings, quotations, and invoicing.</p>
+        <div class="enterprise-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-sm font-bold text-white">Custom Industry Apps</h3>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#1d3fa3]/25 text-blue-300 border border-[#2f6bf2]/35">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Need something specific? We design and build tailored software for any industry workflow.</p>
         </div>
       </div>
     </div>
@@ -995,32 +1095,32 @@
   <section id="process" class="py-24 border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-14 reveal">
-        <p class="font-mono text-xs font-semibold tracking-[0.2em] text-indigo-400 uppercase mb-3">Delivery Process</p>
+        <div class="dual-pill mb-5">How We Work</div>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50">
-          From site assessment to <span class="metallic-text">running systems</span>
+          From site visit to <span class="metallic-text">running systems</span>
         </h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-        <div class="enterprise-card rounded-2xl p-6">
-          <span class="font-mono text-xs font-bold text-indigo-400">STEP 01</span>
-          <h3 class="text-base font-bold text-white mt-3 mb-2">Site &amp; Workflow Assessment</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">On-site evaluation of entry points, network topology, hardware requirements, and operational bottlenecks.</p>
+        <div class="enterprise-card rounded-3xl p-6">
+          <span class="font-mono text-xs font-bold text-[#ef5b2a]">STEP 01</span>
+          <h3 class="text-base font-bold text-white mt-3 mb-2">Site &amp; Requirement Study</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">We visit your premises or review your workflow to understand exact camera points, doors, and software needs.</p>
         </div>
-        <div class="enterprise-card rounded-2xl p-6">
-          <span class="font-mono text-xs font-bold text-indigo-400">STEP 02</span>
-          <h3 class="text-base font-bold text-white mt-3 mb-2">Unified Architecture Plan</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Clear technical blueprint detailing Hardware BOM, software modules, integration points, and delivery timeline.</p>
+        <div class="enterprise-card rounded-3xl p-6">
+          <span class="font-mono text-xs font-bold text-[#ef5b2a]">STEP 02</span>
+          <h3 class="text-base font-bold text-white mt-3 mb-2">Clear Proposal &amp; Plan</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Transparent scope with hardware list, software deliverables, pricing, and timeline before work begins.</p>
         </div>
-        <div class="enterprise-card rounded-2xl p-6">
-          <span class="font-mono text-xs font-bold text-indigo-400">STEP 03</span>
-          <h3 class="text-base font-bold text-white mt-3 mb-2">Build, Supply &amp; Integration</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Software engineering, hardware procurement, physical installation, and end-to-end testing on your premises.</p>
+        <div class="enterprise-card rounded-3xl p-6">
+          <span class="font-mono text-xs font-bold text-[#ef5b2a]">STEP 03</span>
+          <h3 class="text-base font-bold text-white mt-3 mb-2">Build, Supply &amp; Install</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Software deployment, CCTV and access control supply, clean physical installation, and full on-site testing.</p>
         </div>
-        <div class="enterprise-card rounded-2xl p-6">
-          <span class="font-mono text-xs font-bold text-indigo-400">STEP 04</span>
-          <h3 class="text-base font-bold text-white mt-3 mb-2">Training, Handover &amp; AMC</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Operator training, documentation handover, ongoing software updates, and Annual Maintenance Contracts.</p>
+        <div class="enterprise-card rounded-3xl p-6">
+          <span class="font-mono text-xs font-bold text-[#ef5b2a]">STEP 04</span>
+          <h3 class="text-base font-bold text-white mt-3 mb-2">Training &amp; AMC Support</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Hands-on staff training, handover documentation, software updates, and responsive AMC maintenance.</p>
         </div>
       </div>
     </div>
@@ -1034,41 +1134,41 @@
         <!-- Left Column: Direct Contact Details -->
         <div class="lg:col-span-5 space-y-6 reveal">
           <div>
-            <p class="font-mono text-xs font-semibold tracking-[0.2em] text-indigo-400 uppercase mb-3">Get In Touch</p>
+            <div class="dual-pill mb-5">Get In Touch</div>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-4">
-              Let’s architect your <span class="metallic-text">next deployment</span>
+              Tell us what you need <span class="metallic-text">built or secured</span>
             </h2>
             <p class="text-sm text-slate-400 leading-relaxed">
-              Reach out for a Centaur VMS demonstration, custom software scoping, or a complete hardware and software integration proposal.
+              Reach out for a live Centaur VMS demo, custom software development, or a CCTV and access control supply, installation, or AMC quote.
             </p>
           </div>
 
           <div class="space-y-3.5 pt-2">
             <!-- Phone / WhatsApp -->
-            <a href="tel:+919176706162" class="enterprise-card rounded-xl p-4 flex items-center gap-4 group">
-              <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0">
+            <a href="tel:+919176706162" class="enterprise-card rounded-2xl p-4 flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
               </div>
               <div>
                 <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Phone / WhatsApp</p>
-                <p class="text-sm font-bold text-slate-100 group-hover:text-indigo-300 transition-colors">+91 91767 06162</p>
+                <p class="text-sm font-bold text-slate-100 group-hover:text-[#f38054] transition-colors">+91 91767 06162</p>
               </div>
             </a>
 
             <!-- Email -->
-            <a href="mailto:sujith@centaurenterprises.in" class="enterprise-card rounded-xl p-4 flex items-center gap-4 group">
-              <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0">
+            <a href="mailto:sujith@centaurenterprises.in" class="enterprise-card rounded-2xl p-4 flex items-center gap-4 group">
+              <div class="w-10 h-10 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
               <div>
                 <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500">Email</p>
-                <p class="text-sm font-bold text-slate-100 group-hover:text-indigo-300 transition-colors">sujith@centaurenterprises.in</p>
+                <p class="text-sm font-bold text-slate-100 group-hover:text-[#f38054] transition-colors">sujith@centaurenterprises.in</p>
               </div>
             </a>
 
             <!-- Location -->
-            <div class="enterprise-card rounded-xl p-4 flex items-center gap-4">
-              <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0">
+            <div class="enterprise-card rounded-2xl p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-lg dual-icon-box flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               </div>
               <div>
@@ -1081,42 +1181,43 @@
 
         <!-- Right Column: Consultation Form -->
         <div class="lg:col-span-7 reveal">
-          <div class="enterprise-card rounded-2xl p-6 sm:p-8">
+          <div class="enterprise-card rounded-3xl p-6 sm:p-8">
             <form id="consultation-form" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="c-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name *</label>
-                  <input id="c-name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 transition-colors">
+                  <input id="c-name" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#b4441a] transition-colors">
                 </div>
                 <div>
                   <label for="c-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Work Email *</label>
-                  <input id="c-email" type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 transition-colors">
+                  <input id="c-email" type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#b4441a] transition-colors">
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="c-phone" class="block text-xs font-semibold text-slate-300 mb-1.5">Phone Number *</label>
-                  <input id="c-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 transition-colors">
+                  <input id="c-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#b4441a] transition-colors">
                 </div>
                 <div>
                   <label for="c-requirement" class="block text-xs font-semibold text-slate-300 mb-1.5">Requirement</label>
-                  <select id="c-requirement" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition-colors">
-                    <option value="Centaur VMS Demo">Centaur VMS Demo</option>
+                  <select id="c-requirement" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-[#b4441a] transition-colors">
+                    <option value="Centaur VMS Demo / Deployment">Centaur VMS Demo / Deployment</option>
                     <option value="Custom Software / Web & Mobile App">Custom Software / Web &amp; Mobile App</option>
-                    <option value="CCTV & Surveillance Hardware">CCTV &amp; Surveillance Hardware</option>
-                    <option value="Access Control & Gate Automation">Access Control &amp; Gate Automation</option>
-                    <option value="Full Hardware + Software Integration">Full Hardware + Software Integration</option>
+                    <option value="CCTV Supply, Installation & AMC">CCTV Supply, Installation &amp; AMC</option>
+                    <option value="Access Control Supply, Installation & AMC">Access Control Supply, Installation &amp; AMC</option>
+                    <option value="Upcoming Products (POS, ERP, Bills, OPD, School)">Upcoming Products (POS, ERP, Bills, OPD, School)</option>
+                    <option value="Software & Hardware Integration">Software &amp; Hardware Integration</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label for="c-message" class="block text-xs font-semibold text-slate-300 mb-1.5">Project Details *</label>
-                <textarea id="c-message" rows="4" required placeholder="Tell us about your facility, software goals, or hardware requirements..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 transition-colors resize-y"></textarea>
+                <textarea id="c-message" rows="4" required placeholder="Tell us about your software requirements, CCTV/access control site, or Centaur VMS demo..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-[#b4441a] transition-colors resize-y"></textarea>
               </div>
 
-              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm border border-indigo-400/20 shadow-lg shadow-indigo-950/40 transition-all">
+              <button type="submit" class="w-full py-3.5 px-6 rounded-full font-semibold text-sm dual-btn">
                 Send Inquiry
               </button>
             </form>
@@ -1141,7 +1242,7 @@
   </section>
 
   <!-- ==================== 9. FOOTER ==================== -->
-  <footer class="border-t border-white/10 bg-[#05070B] py-12">
+  <footer class="border-t border-white/10 py-12" style="background: linear-gradient(135deg, rgba(120, 50, 20, 0.16), #050506 60%);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/5">
         <a href="#top" class="flex items-center gap-3">
@@ -1150,15 +1251,15 @@
           </div>
           <div>
             <span class="block text-sm font-extrabold tracking-[0.16em] text-white leading-none">CENTAUR ENTERPRISES</span>
-            <span class="block text-[10px] text-slate-500 mt-1">Engineered Software &amp; Integrated Hardware</span>
+            <span class="block text-[10px] text-slate-500 mt-1">Custom Software • CCTV &amp; Access Control</span>
           </div>
         </a>
 
         <div class="flex flex-wrap gap-6 text-xs font-medium text-slate-400">
-          <a href="#services" class="hover:text-white transition-colors">Capabilities</a>
-          <a href="#integration" class="hover:text-white transition-colors">Integration</a>
           <a href="#vms" class="hover:text-white transition-colors">Centaur VMS</a>
-          <a href="#industries" class="hover:text-white transition-colors">Industries</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#industries" class="hover:text-white transition-colors">Products</a>
+          <a href="#integration" class="hover:text-white transition-colors">Integration</a>
           <a href="#contact" class="hover:text-white transition-colors">Contact</a>
         </div>
       </div>
@@ -1252,11 +1353,11 @@
         tab.addEventListener('click', () => {
           const target = tab.getAttribute('data-tab');
           tabs.forEach(t => {
-            t.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-400/30', 'shadow-md');
+            t.classList.remove('dual-tab-active', 'text-white', 'shadow-md');
             t.classList.add('bg-slateCard', 'text-slate-400', 'border-white/10');
           });
           tab.classList.remove('bg-slateCard', 'text-slate-400', 'border-white/10');
-          tab.classList.add('bg-indigo-600', 'text-white', 'border-indigo-400/30', 'shadow-md');
+          tab.classList.add('dual-tab-active', 'text-white', 'shadow-md');
 
           panels.forEach(p => p.classList.add('hidden'));
           const activePanel = document.getElementById('panel-' + target);
